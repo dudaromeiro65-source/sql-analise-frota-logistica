@@ -10,9 +10,10 @@ Em operações de transporte, planilhas isoladas dificultam o cruzamento entre r
 * Existem viagens registradas sem nota de abastecimento lançada no sistema?
 
 ## Estrutura do Repositório
-* **`01_setup_mysql.sql`**: Criação do banco de dados (`utf8mb4`), definição das tabelas `viagens_frota` (`PRIMARY KEY`) e `abastecimentos` (`FOREIGN KEY` com `CONSTRAINT` de integridade referencial) e carga dos registros operacionais.
+* **`01_setup_mysql.sql`**: Criação do banco de dados (`utf8mb4`), definição da tabela `viagens_frota` (`PRIMARY KEY`) e carga inicial das viagens.
 * **`02_analise_mysql.sql`**: Conjunto de 6 consultas exploratórias focadas em auditoria de status de entrega, filtros de frota e ranking inicial de custos.
-* **`03_analise_eficiencia.sql`**: Consultas relacionais avançadas cruzando viagens e abastecimentos para cálculo de média ponderada (`km/L`), custo real por litro, alerta de baixo desempenho e auditoria de lançamentos pendentes.
+* **`03_setup_abastecimentos.sql`**: Criação da tabela relacional `abastecimentos` vinculada às viagens (`FOREIGN KEY` com `CONSTRAINT` de integridade referencial) e inserção dos registros de odômetro, litragem e preço por litro.
+* **`04_analise_eficiencia.sql`**: Consultas relacionais cruzando viagens e abastecimentos para cálculo de média ponderada (`km/L`), custo real na bomba, alerta de baixo desempenho e auditoria de lançamentos pendentes.
 
 ## Habilidades Técnicas Aplicadas
 * **Modelagem & Integridade (DDL / DML):** `CREATE DATABASE`, `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `CONSTRAINT`, `NOT NULL`, `ALTER TABLE`, `INSERT INTO`.
@@ -27,9 +28,10 @@ Em operações de transporte, planilhas isoladas dificultam o cruzamento entre r
 
 ## Como Executar
 1. Inicie o serviço **MySQL** no seu ambiente local (XAMPP, MySQL Workbench ou DBeaver).
-2. Execute primeiro o script `01_setup_mysql.sql` para criar o banco `logistica_frota`, as tabelas vinculadas e inserir os dados.
-3. Execute `02_analise_mysql.sql` para as análises operacionais de rotas.
-4. Execute `03_analise_eficiencia.sql` para os indicadores de rendimento (`km/L`), custo real e auditoria de abastecimentos.
+2. Execute `01_setup_mysql.sql` para criar o banco `logistica_frota` e popular `viagens_frota`.
+3. Execute `02_analise_mysql.sql` para rodar as análises operacionais de rotas.
+4. Execute `03_setup_abastecimentos.sql` para criar e popular a tabela vinculada `abastecimentos`.
+5. Execute `04_analise_eficiencia.sql` para visualizar os indicadores de rendimento (`km/L`), custo real e auditoria de abastecimentos.
 
 ## Evolução do Projeto
 * [x] Estruturar banco inicial (`viagens_frota`) e consultas de auditoria de rotas e custos.
